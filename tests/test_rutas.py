@@ -17,6 +17,8 @@ class Geometria(unittest.TestCase):
         self.assertFalse(g.se_cortan((0, 0), (1, 1), (2, 2), (3, 0)))
         self.assertTrue(g.se_cortan((0, 0), (2, 0), (1, 0), (3, 0)))   # colineales solapados
         self.assertTrue(g.se_cortan((0, 0), (2, 0), (2, 0), (3, 1)))   # tocan en un extremo
+        self.assertFalse(g.se_cortan((0, 0), (2, 0), (0, 1), (2, 1)))  # paralelos separados
+        self.assertFalse(g.se_cortan((0, 0), (1, 0), (2, 0), (3, 0)))  # colineales disjuntos
 
     def test_poligono(self):
         cuadrado = [(0, 0), (2, 0), (2, 2), (0, 2)]
